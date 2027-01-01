@@ -4,7 +4,7 @@ import type { PortfolioContent } from './portfolio.types'
 export const portfolioEn: PortfolioContent = {
   name: sharedProfile.name,
   shortName: sharedProfile.shortName,
-  role: 'Software Engineer',
+  role: 'Data & AI Engineer',
   location: 'Bogota, Colombia',
   tagline: 'Web • Backend • AI Systems',
   navigation: {
@@ -21,12 +21,13 @@ export const portfolioEn: PortfolioContent = {
     language: 'Language',
     themeLight: 'Light mode',
     themeDark: 'Dark mode',
+    menu: 'Menu',
   },
   hero: {
     eyebrow: 'Portfolio / Software Engineering',
-    title: 'Software engineer focused on backend systems, full-stack delivery, and applied AI.',
+    title: 'I work on data and AI at Blend360, with a background in backend systems and full-stack delivery.',
     intro:
-      'I am a multidisciplinary engineering student at Universidad de los Andes with a profile that combines software engineering, Artificial Intelligence, Machine Learning, and Data Science. My experience includes building full-stack platforms, mobile applications, AI systems, relational databases, and cloud-backed products from design to deployment.',
+      'I am a multidisciplinary engineer, graduated from Universidad de los Andes, with a profile that combines software engineering, Artificial Intelligence, Machine Learning, and Data Science. My experience includes building full-stack platforms, mobile applications, AI systems, relational databases, and cloud-backed products from design to deployment.',
     note:
       'I care about backend development, distributed systems, and scalable software platforms, but I am also comfortable owning product-facing implementation end to end. Teaching Artificial Intelligence, building machine learning workflows, and collaborating in international environments shaped an engineering style that is practical, disciplined, and strongly execution-oriented.',
     highlights: [
@@ -53,7 +54,7 @@ export const portfolioEn: PortfolioContent = {
     ],
     panelLabel: 'Current positioning',
     panelDescription:
-      'Software engineering student with hands-on experience across full-stack delivery, cloud deployment, data workflows, and AI-adjacent systems.',
+      'Data & AI Engineer with hands-on experience across full-stack delivery, cloud deployment, data workflows, and AI-adjacent systems.',
     primaryCtaLabel: 'See selected projects',
     primaryCtaHref: '#projects',
     secondaryCtaLabel: 'Contact me',
@@ -66,7 +67,8 @@ export const portfolioEn: PortfolioContent = {
     imageFallback: 'Add your image at /public/profile-photo.jpg',
   },
   profileFacts: [
-    { label: 'Expected graduation', value: 'Jul 2026' },
+    { label: 'Current role', value: 'Data & AI Engineer, Blend360' },
+    { label: 'Graduated', value: 'Jul 2026' },
     { label: 'Core focus', value: 'Backend / Full-stack / Platform' },
     { label: 'Differentiator', value: 'AI, data, and software delivery' },
     { label: 'International work', value: 'Tokyo, Japan (Hybrid)' },
@@ -136,19 +138,28 @@ export const portfolioEn: PortfolioContent = {
   ],
   experienceSection: {
     eyebrow: 'Experience',
-    title: 'Teaching, international collaboration, and platform ownership',
+    title: 'Data and AI, teaching, and international collaboration',
     description: 'Teaching responsibilities, international project ownership, and applied AI exposure.',
   },
   experience: [
     {
-      organization: 'Universidad de los Andes',
-      role: 'Teaching Assistant - Introduction to Artificial Intelligence',
-      period: '2026 - Present',
+      organization: 'Blend360',
+      role: 'Data & AI Engineer',
+      period: 'Present',
       location: 'Bogota, Colombia',
       bullets: [
-        'Support students in machine learning, search algorithms, logic, and Python problem solving.',
-        'Design academic material and guide workshops related to AI and software development.',
-        'Strengthen technical communication by explaining complex ideas clearly and practically.',
+        'Working from the Bogota office of a US data and AI services company.',
+      ],
+    },
+    {
+      organization: 'Universidad de los Andes',
+      role: 'Teaching Assistant - Introduction to Artificial Intelligence',
+      period: '2026',
+      location: 'Bogota, Colombia',
+      bullets: [
+        'Supported students in machine learning, search algorithms, logic, and Python problem solving.',
+        'Designed academic material and guided workshops related to AI and software development.',
+        'Strengthened technical communication by explaining complex ideas clearly and practically.',
       ],
     },
     {
@@ -407,7 +418,7 @@ export const portfolioEn: PortfolioContent = {
       period: 'Jan 2022 - Jul 2026',
       location: 'Bogota, Colombia',
       duration: '4.5 years',
-      gpa: 'GPA: 4.37 / 5.0 (current)',
+      gpa: 'GPA: 4.37 / 5.0',
       summary:
         'The degree that best represents the software engineering direction of my profile today, with the strongest alignment to backend systems, platforms, and product delivery.',
       details: [
@@ -420,7 +431,7 @@ export const portfolioEn: PortfolioContent = {
     },
     {
       institution: 'Universidad de los Andes',
-      degree: 'B.Sc. Electronical Engineering',
+      degree: 'B.Sc. Electronic Engineering',
       period: 'Jan 2020 - Apr 2026',
       location: 'Bogota, Colombia',
       duration: '6 years',
@@ -557,8 +568,8 @@ export const portfolioEn: PortfolioContent = {
     socialTitle: 'Connect',
     terminalTitle: 'mail_client.ts',
     statusTitle: 'System status',
-    availability: 'Available for software engineering roles',
-    availabilityNote: 'Open to backend, full-stack, and platform-oriented opportunities.',
+    availability: 'Open to conversations and collaborations',
+    availabilityNote: 'Write to me about data, AI, backend systems, or technical teaching.',
     primaryEmail: sharedProfile.primaryEmail,
     secondaryEmail: sharedProfile.secondaryEmail,
     phone: sharedProfile.phone,

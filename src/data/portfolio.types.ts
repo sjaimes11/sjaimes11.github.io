@@ -106,6 +106,7 @@ export type PortfolioContent = {
     language: string
     themeLight: string
     themeDark: string
+    menu: string
   }
   hero: {
     eyebrow: string

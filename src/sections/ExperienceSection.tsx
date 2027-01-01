@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion'
+import { Row } from '../components/Row'
 import { SectionTitle } from '../components/SectionTitle'
-import { ShellCard } from '../components/ShellCard'
 import type { PortfolioContent } from '../data/portfolio'
 
 type ExperienceSectionProps = {
@@ -8,46 +7,31 @@ type ExperienceSectionProps = {
 }
 
 export function ExperienceSection({ content }: ExperienceSectionProps) {
-  const { experienceSection, experience } = content
+  const { experienceSection, experience, navigation } = content
 
   return (
-    <section className="section" id="experience">
-      <SectionTitle
-        eyebrow={experienceSection.eyebrow}
-        title={experienceSection.title}
-        description={experienceSection.description}
-        icon="experience"
-      />
+    <section className="section column" id="experience">
+      <SectionTitle label={navigation.experience} title={experienceSection.title} />
 
-      <div className="experience-grid">
-        {experience.map((item, index) => (
-          <motion.div
-            key={`${item.organization}-${item.role}`}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.45, delay: index * 0.06 }}
-          >
-            <ShellCard
-              className="timeline-card"
-              header={
-                <div className="timeline-card__header">
-                  <span>{item.organization}</span>
-                  <strong>{item.period}</strong>
-                </div>
-              }
-            >
-              <h3>{item.role}</h3>
-              <p className="meta-line">{item.location}</p>
-              <ul className="bullet-list">
-                {item.bullets.map(bullet => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </ShellCard>
-          </motion.div>
-        ))}
-      </div>
+      {experience.map(item => (
+        <Row
+          key={`${item.organization}-${item.role}`}
+          aside={item.period}
+          heading={item.role}
+          intro={
+            <p className="meta">
+              {item.organization}
+              <span>{item.location}</span>
+            </p>
+          }
+        >
+          <ul>
+            {item.bullets.map(bullet => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        </Row>
+      ))}
     </section>
   )
 }

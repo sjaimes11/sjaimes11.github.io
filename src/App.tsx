@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react'
 import {
   defaultLocale,
   localeOptions,
@@ -15,132 +14,170 @@ import { FocusSection } from './sections/FocusSection'
 import { HeroSection } from './sections/HeroSection'
 import { ProjectsSection } from './sections/ProjectsSection'
 import { SkillsSection } from './sections/SkillsSection'
-import { SiteIcon, type IconName } from './components/SiteIcon'
+import { KamonMark } from './components/KamonMark'
+import { changeThemeFrom } from './themeTransition'
 
 type ThemeMode = 'dark' | 'light'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
+const SECTION_IDS = [
+  'about',
+  'focus',
+  'experience',
+  'projects',
+  'skills',
+  'education',
+  'certifications',
+  'contact',
+] as const
+
+type SectionId = (typeof SECTION_IDS)[number]
+
+/** The section that crosses the upper third of the screen. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState<SectionId | null>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          const id = entry.target.id as SectionId
+          if (entry.isIntersecting) {
+            setCurrent(id)
+          } else {
+            setCurrent(previous => (previous === id ? null : previous))
+          }
+        })
+      },
+      { rootMargin: '-33% 0px -66% 0px' },
+    )
+
+    SECTION_IDS.forEach(id => {
+      const section = document.getElementById(id)
+      if (section) {
+        observer.observe(section)
+      }
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  return current
 }
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(defaultLocale)
   const [theme, setTheme] = useState<ThemeMode>('dark')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const currentSection = useCurrentSection()
   const content = portfolioContentByLocale[locale]
+  const { navigation, controls } = content
   const year = new Date().getFullYear()
-  const navItems: Array<{ id: string; label: string; icon: IconName }> = [
-    { id: 'about', label: content.navigation.about, icon: 'about' },
-    { id: 'focus', label: content.navigation.strengths, icon: 'strengths' },
-    { id: 'experience', label: content.navigation.experience, icon: 'experience' },
-    { id: 'projects', label: content.navigation.projects, icon: 'projects' },
-    { id: 'skills', label: content.navigation.stack, icon: 'skills' },
-    { id: 'education', label: content.navigation.education, icon: 'education' },
-    {
-      id: 'certifications',
-      label: content.navigation.certifications,
-      icon: 'certifications',
-    },
-    { id: 'contact', label: content.navigation.contact, icon: 'contact' },
-  ]
+  const labels: Record<SectionId, string> = {
+    about: navigation.about,
+    focus: navigation.strengths,
+    experience: navigation.experience,
+    projects: navigation.projects,
+    skills: navigation.stack,
+    education: navigation.education,
+    certifications: navigation.certifications,
+    contact: navigation.contact,
+  }
 
-  useEffect(() => {
+  // Layout effects run before the canvas effect, which reads the theme colors.
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark'
+    const bounds = event.currentTarget.getBoundingClientRect()
+    // Keyboard clicks carry no pointer position, so they start at the button.
+    const origin =
+      event.detail === 0
+        ? { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 }
+        : { x: event.clientX, y: event.clientY }
+    changeThemeFrom(origin, next === 'dark', () => setTheme(next))
+  }
+
   return (
-    <div className="app-shell">
-      <div className="ambient ambient-a" />
-      <div className="ambient ambient-b" />
-      <div className="ambient ambient-c" />
-      <div className="grain-overlay" />
+    <div className="shell">
+      <div className="frame" aria-hidden="true" />
 
-      <header className="site-header">
-        <div className="site-header__shell">
-          <a className="brand-mark" href="#top">
-            <span className="brand-mark__mono">{content.shortName}</span>
-            <span className="brand-mark__copy">
-              <strong>{content.name}</strong>
-              <small>{content.tagline}</small>
-            </span>
+      <header className={`rail ${menuOpen ? 'is-open' : ''}`}>
+        <div className="rail__bar">
+          <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
+            <KamonMark className="brand__kamon" />
+            <span>{content.name}</span>
           </a>
+          <button
+            className="rail__toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="rail-panel"
+            onClick={() => setMenuOpen(open => !open)}
+          >
+            {controls.menu}
+          </button>
+        </div>
 
-          <nav className="top-nav" aria-label="Primary">
-            {navItems.map(item => (
-              <a className="top-nav__link" href={`#${item.id}`} key={item.id}>
-                <SiteIcon name={item.icon} />
-                <span>{item.label}</span>
+        <div className="rail__panel" id="rail-panel">
+          <nav className="nav" aria-label={controls.menu}>
+            {SECTION_IDS.map(id => (
+              <a
+                href={`#${id}`}
+                key={id}
+                aria-current={currentSection === id ? 'true' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {labels[id]}
               </a>
             ))}
           </nav>
 
-          <div className="header-controls">
-            <label className="language-select">
-              <span className="sr-only">{content.controls.language}</span>
-              <select
-                aria-label={content.controls.language}
-                value={locale}
-                onChange={event => setLocale(event.target.value as Locale)}
-              >
-                {localeOptions.map(option => (
-                  <option key={option.code} value={option.code}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <button
-              className="theme-toggle"
-              type="button"
-              aria-label={
-                theme === 'dark'
-                  ? content.controls.themeLight
-                  : content.controls.themeDark
-              }
-              onClick={() =>
-                setTheme(current => (current === 'dark' ? 'light' : 'dark'))
-              }
-            >
-              <span>{theme === 'dark' ? '◐' : '◑'}</span>
+          <div className="controls">
+            <div className="controls__languages" role="group" aria-label={controls.language}>
+              {localeOptions.map(option => (
+                <button
+                  key={option.code}
+                  type="button"
+                  lang={option.code}
+                  aria-pressed={option.code === locale}
+                  onClick={() => setLocale(option.code)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={toggleTheme}>
+              {theme === 'dark' ? controls.themeLight : controls.themeDark}
             </button>
           </div>
         </div>
       </header>
 
-      <main id="top">
-        <HeroSection content={content} />
+      <div className="page">
+        <main id="top">
+          <HeroSection content={content} theme={theme} />
+          <AboutSection content={content} />
+          <FocusSection content={content} />
+          <ExperienceSection content={content} />
+          <ProjectsSection content={content} />
+          <SkillsSection content={content} />
+          <EducationSection content={content} />
+          <CertificationsSection content={content} />
+          <ContactSection content={content} locale={locale} />
+        </main>
 
-        <motion.div
-          className="proof-strip"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUp}
-          transition={{ duration: 0.5 }}
-        >
-          {content.proofPoints.map(point => (
-            <div className="proof-chip" key={point}>
-              {point}
-            </div>
-          ))}
-        </motion.div>
-
-        <AboutSection content={content} />
-        <FocusSection content={content} />
-        <ExperienceSection content={content} />
-        <ProjectsSection content={content} />
-        <SkillsSection content={content} />
-        <EducationSection content={content} />
-        <CertificationsSection content={content} />
-        <ContactSection content={content} />
-      </main>
-
-      <footer className="site-footer">
-        <p>
-          © {year} {content.name}. {content.footer}
-        </p>
-      </footer>
+        <footer className="column footer">
+          <p>
+            © {year} {content.name}. {content.footer}
+          </p>
+        </footer>
+      </div>
     </div>
   )
 }

@@ -4,7 +4,7 @@ import type { PortfolioContent } from './portfolio.types'
 export const portfolioEs: PortfolioContent = {
   name: sharedProfile.name,
   shortName: sharedProfile.shortName,
-  role: 'Ingeniero de Software',
+  role: 'Ingeniero de Datos e IA',
   location: 'Bogota, Colombia',
   tagline: 'Web • Backend • Sistemas de IA',
   navigation: {
@@ -21,12 +21,13 @@ export const portfolioEs: PortfolioContent = {
     language: 'Idioma',
     themeLight: 'Modo claro',
     themeDark: 'Modo oscuro',
+    menu: 'Menú',
   },
   hero: {
     eyebrow: 'Portafolio / Ingeniería de Software',
-    title: 'Ingeniero de software enfocado en sistemas backend, entrega full-stack e IA aplicada.',
+    title: 'Trabajo en datos e IA en Blend360, con experiencia en sistemas backend y desarrollo full-stack.',
     intro:
-      'Soy estudiante multidisciplinario de ingeniería en la Universidad de los Andes, con un perfil que combina ingeniería de software, Inteligencia Artificial, Machine Learning y Data Science. Mi experiencia incluye construir plataformas full-stack, aplicaciones móviles, sistemas de IA, bases de datos relacionales y productos cloud desde el diseño hasta producción.',
+      'Soy ingeniero multidisciplinario, graduado de la Universidad de los Andes, con un perfil que combina ingeniería de software, Inteligencia Artificial, Machine Learning y Data Science. Mi experiencia incluye construir plataformas full-stack, aplicaciones móviles, sistemas de IA, bases de datos relacionales y productos cloud desde el diseño hasta producción.',
     note:
       'Me interesan especialmente el backend, los sistemas distribuidos y las plataformas escalables, pero también me siento cómodo asumiendo implementación orientada a producto de punta a punta. La docencia en Inteligencia Artificial, la construcción de workflows de machine learning y la colaboración en entornos internacionales moldearon una forma de hacer ingeniería práctica, disciplinada y muy orientada a ejecución.',
     highlights: [
@@ -53,7 +54,7 @@ export const portfolioEs: PortfolioContent = {
     ],
     panelLabel: 'Posicionamiento actual',
     panelDescription:
-      'Estudiante de ingeniería de software con experiencia práctica en entrega full-stack, despliegue cloud, flujos de datos y sistemas cercanos a IA.',
+      'Ingeniero de Datos e IA con experiencia práctica en entrega full-stack, despliegue cloud, flujos de datos y sistemas cercanos a IA.',
     primaryCtaLabel: 'Ver proyectos seleccionados',
     primaryCtaHref: '#projects',
     secondaryCtaLabel: 'Contactarme',
@@ -66,7 +67,8 @@ export const portfolioEs: PortfolioContent = {
     imageFallback: 'Agrega tu foto en /public/profile-photo.jpg',
   },
   profileFacts: [
-    { label: 'Graduación estimada', value: 'Jul 2026' },
+    { label: 'Cargo actual', value: 'Ingeniero de Datos e IA, Blend360' },
+    { label: 'Graduación', value: 'Jul 2026' },
     { label: 'Foco principal', value: 'Backend / Full-stack / Platform' },
     { label: 'Diferencial', value: 'IA, datos y entrega de software' },
     { label: 'Experiencia internacional', value: 'Tokio, Japón (Híbrido)' },
@@ -136,19 +138,28 @@ export const portfolioEs: PortfolioContent = {
   ],
   experienceSection: {
     eyebrow: 'Experiencia',
-    title: 'Docencia, colaboración internacional y ownership de plataformas',
+    title: 'Datos e IA, docencia y colaboración internacional',
     description: 'Responsabilidades docentes, ownership de proyectos internacionales y exposición aplicada a IA.',
   },
   experience: [
     {
-      organization: 'Universidad de los Andes',
-      role: 'Monitor - Introducción a la Inteligencia Artificial',
-      period: '2026 - Presente',
+      organization: 'Blend360',
+      role: 'Ingeniero de Datos e IA',
+      period: 'Actualidad',
       location: 'Bogota, Colombia',
       bullets: [
-        'Apoyo a estudiantes en machine learning, algoritmos de búsqueda, lógica y resolución de problemas en Python.',
-        'Diseño material académico y guío talleres relacionados con IA y desarrollo de software.',
-        'Fortalezco mi comunicación técnica explicando ideas complejas de forma clara y práctica.',
+        'Trabajo desde la sede de Bogotá de una empresa estadounidense de servicios de datos e IA.',
+      ],
+    },
+    {
+      organization: 'Universidad de los Andes',
+      role: 'Monitor - Introducción a la Inteligencia Artificial',
+      period: '2026',
+      location: 'Bogota, Colombia',
+      bullets: [
+        'Apoyé a estudiantes en machine learning, algoritmos de búsqueda, lógica y resolución de problemas en Python.',
+        'Diseñé material académico y guié talleres relacionados con IA y desarrollo de software.',
+        'Fortalecí mi comunicación técnica explicando ideas complejas de forma clara y práctica.',
       ],
     },
     {
@@ -287,36 +298,83 @@ export const portfolioEs: PortfolioContent = {
       title: 'Programación',
       summary: 'Lenguajes usados en trabajo académico, de producto y de proyectos.',
       items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Dart', 'C++', 'SQL'],
+      details: [
+        { name: 'Python', summary: 'Lenguaje principal para lógica de backend, flujos de ML, ETL y prototipado rápido.', since: 'Desde 2022', accent: 'blue', icon: 'Py' },
+        { name: 'Java', summary: 'Usado en programación orientada a objetos, práctica de backend y cursos de sistemas.', since: 'Desde 2022', accent: 'purple', icon: 'Ja' },
+        { name: 'JavaScript', summary: 'Lenguaje base para desarrollo web interactivo y trabajo de producto en frontend.', since: 'Desde 2023', accent: 'amber', icon: 'JS' },
+        { name: 'TypeScript', summary: 'Mi preferido para aplicaciones frontend estructuradas y componentes más seguros.', since: 'Desde 2023', accent: 'blue', icon: 'TS' },
+        { name: 'Dart', summary: 'Usado en proyectos de Flutter para desarrollo de aplicaciones móviles.', since: 'Desde 2024', accent: 'green', icon: 'Da' },
+        { name: 'SQL', summary: 'Consultas relacionales, diseño de esquemas, analítica y manipulación de datos.', since: 'Desde 2022', accent: 'amber', icon: 'SQL' },
+      ],
     },
     {
       id: 'frontend-mobile',
       title: 'Frontend y móvil',
       summary: 'Desarrollo orientado a usuario en web y móvil.',
       items: ['React', 'Angular', 'HTML', 'CSS', 'Flutter'],
+      details: [
+        { name: 'React', summary: 'Interfaces web basadas en componentes para aplicaciones enfocadas en producto.', since: 'Desde 2024', accent: 'blue', icon: 'Re' },
+        { name: 'Angular', summary: 'Arquitectura frontend, enrutamiento y estructura de aplicaciones web empresariales.', since: 'Desde 2024', accent: 'purple', icon: 'Ng' },
+        { name: 'HTML', summary: 'Estructura semántica de páginas y bases de contenido accesible.', since: 'Desde 2023', accent: 'amber', icon: 'HT' },
+        { name: 'CSS', summary: 'Diseños responsivos, detalle en las interacciones e implementación de sistemas visuales.', since: 'Desde 2023', accent: 'blue', icon: 'CS' },
+        { name: 'Flutter', summary: 'Desarrollo móvil multiplataforma para productos de comunidad y sostenibilidad.', since: 'Desde 2024', accent: 'green', icon: 'Fl' },
+      ],
     },
     {
       id: 'backend-data',
       title: 'Backend y datos',
       summary: 'Lógica de servicios, APIs, pipelines y persistencia.',
       items: ['Django', 'FastAPI', 'Spring Boot', 'REST APIs', 'MySQL', 'Firebase', 'BigQuery'],
+      details: [
+        { name: 'Django', summary: 'Desarrollo backend para plataformas full-stack y flujos administrativos.', since: 'Desde 2024', accent: 'blue', icon: 'Dj' },
+        { name: 'FastAPI', summary: 'Diseño de APIs modernas en Python con contratos claros e integración de servicios.', since: 'Desde 2025', accent: 'green', icon: 'Fa' },
+        { name: 'Spring Boot', summary: 'Bases de backend en Java para diseñar aplicaciones orientadas a servicios.', since: 'Desde 2025', accent: 'green', icon: 'SB' },
+        { name: 'REST APIs', summary: 'Diseño e integración de endpoints entre sistemas frontend y backend.', since: 'Desde 2023', accent: 'purple', icon: 'API' },
+        { name: 'MySQL', summary: 'Diseño de bases de datos relacionales, consultas y modelos de datos persistentes.', since: 'Desde 2023', accent: 'amber', icon: 'MY' },
+        { name: 'BigQuery', summary: 'Procesamiento analítico a gran escala y manejo de datos orientado a ETL.', since: 'Desde 2024', accent: 'blue', icon: 'BQ' },
+      ],
     },
     {
       id: 'cloud-tooling',
       title: 'Cloud y tooling',
       summary: 'Infraestructura y herramientas de entrega usadas en proyectos reales.',
       items: ['AWS', 'DigitalOcean', 'Google Cloud', 'Docker', 'Git', 'Databricks'],
+      details: [
+        { name: 'AWS', summary: 'Servicios de bases de datos, apoyo en despliegues y entrega de productos en la nube.', since: 'Desde 2024', accent: 'amber', icon: 'AWS' },
+        { name: 'DigitalOcean', summary: 'Despliegue de aplicaciones y gestión de infraestructura para productos hechos por estudiantes.', since: 'Desde 2024', accent: 'blue', icon: 'DO' },
+        { name: 'Google Cloud', summary: 'Herramientas de nube para flujos de analítica y experimentos de ingeniería.', since: 'Desde 2024', accent: 'green', icon: 'GCP' },
+        { name: 'Docker', summary: 'Entornos de desarrollo en contenedores y despliegues consistentes.', since: 'Desde 2025', accent: 'purple', icon: 'DK' },
+        { name: 'Git', summary: 'Control de versiones colaborativo para trabajo en equipo, revisiones y entregas.', since: 'Desde 2022', accent: 'blue', icon: 'Git' },
+        { name: 'Databricks', summary: 'Acercamiento a ingeniería de datos y flujos orientados a plataforma.', since: 'Desde 2025', accent: 'amber', icon: 'DBX' },
+      ],
     },
     {
       id: 'ai-ml',
       title: 'IA / ML',
       summary: 'Fundamentos aplicados de machine learning e ingeniería de IA.',
       items: ['Machine Learning', 'Deep Learning', 'LLMs', 'LangChain', 'LangGraph', 'RAG'],
+      details: [
+        { name: 'Machine Learning', summary: 'Entrenamiento y evaluación de modelos, y sistemas predictivos para proyectos académicos y prácticos.', since: 'Desde 2024', accent: 'blue', icon: 'ML' },
+        { name: 'Deep Learning', summary: 'Fundamentos de redes neuronales, embeddings y formación de NVIDIA en flujos modernos de IA.', since: 'Desde 2025', accent: 'purple', icon: 'DL' },
+        { name: 'LLMs', summary: 'Prompting, salidas estructuradas, uso de herramientas y diseño de aplicaciones con modelos de lenguaje.', since: 'Desde 2025', accent: 'amber', icon: 'LLM' },
+        { name: 'LangChain', summary: 'Cadenas componibles y flujos con herramientas para sistemas basados en LLMs.', since: 'Desde 2025', accent: 'green', icon: 'LC' },
+        { name: 'LangGraph', summary: 'Orquestación de agentes basada en estado y diseño de flujos con grafos.', since: 'Desde 2025', accent: 'blue', icon: 'LG' },
+        { name: 'RAG', summary: 'Patrones de recuperación que conectan las respuestas del modelo con fuentes externas de conocimiento.', since: 'Desde 2025', accent: 'purple', icon: 'RAG' },
+      ],
     },
     {
       id: 'viz-analytics',
       title: 'Visualización y analítica',
       summary: 'Convertir datos procesados en salidas útiles para decisión.',
       items: ['Power BI', 'Tableau', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Streamlit'],
+      details: [
+        { name: 'Power BI', summary: 'Dashboards de negocio con información demográfica y operativa.', since: 'Desde 2024', accent: 'amber', icon: 'BI' },
+        { name: 'Tableau', summary: 'Analítica visual interactiva y dashboards listos para presentar.', since: 'Desde 2024', accent: 'blue', icon: 'TB' },
+        { name: 'Pandas', summary: 'Limpieza, preparación y transformación de datos para pipelines de analítica.', since: 'Desde 2023', accent: 'green', icon: 'PD' },
+        { name: 'NumPy', summary: 'Procesamiento de datos con arreglos y cómputo numérico en Python.', since: 'Desde 2023', accent: 'purple', icon: 'NP' },
+        { name: 'Matplotlib', summary: 'Gráficas base para análisis exploratorio y reportes.', since: 'Desde 2023', accent: 'blue', icon: 'MP' },
+        { name: 'Streamlit', summary: 'Aplicaciones internas rápidas e interfaces ligeras de datos para demos y utilidades.', since: 'Desde 2024', accent: 'green', icon: 'ST' },
+      ],
     },
   ],
   hardSkills: [
@@ -357,10 +415,10 @@ export const portfolioEs: PortfolioContent = {
     {
       institution: 'Universidad de los Andes',
       degree: 'B.Sc. Systems and Computing Engineering',
-      period: 'Jan 2022 - Presente',
+      period: 'Jan 2022 - Jul 2026',
       location: 'Bogotá, Colombia',
       duration: '4.5 años',
-      gpa: 'Promedio: 4.37 / 5.0 (actual)',
+      gpa: 'Promedio: 4.37 / 5.0',
       summary:
         'Es la carrera que mejor representa la dirección actual de mi perfil en software engineering, backend, plataformas y entrega de producto.',
       details: [
@@ -373,7 +431,7 @@ export const portfolioEs: PortfolioContent = {
     },
     {
       institution: 'Universidad de los Andes',
-      degree: 'B.Sc. Electronical Engineering',
+      degree: 'B.Sc. Electronic Engineering',
       period: 'Jan 2020 - Apr 2026',
       location: 'Bogotá, Colombia',
       duration: '6 años',
@@ -510,8 +568,8 @@ export const portfolioEs: PortfolioContent = {
     socialTitle: 'Conectar',
     terminalTitle: 'mail_client.ts',
     statusTitle: 'Estado del sistema',
-    availability: 'Disponible para roles de ingeniería de software',
-    availabilityNote: 'Abierto a oportunidades backend, full-stack y orientadas a plataforma.',
+    availability: 'Abierto a conversaciones y colaboraciones',
+    availabilityNote: 'Escríbeme sobre datos, IA, sistemas backend o docencia técnica.',
     primaryEmail: sharedProfile.primaryEmail,
     secondaryEmail: sharedProfile.secondaryEmail,
     phone: sharedProfile.phone,

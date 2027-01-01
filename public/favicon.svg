@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Santiago Jaimes</title>
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="74"/></clipPath>
+    <mask id="m">
+      <g clip-path="url(#c)">
+        <circle cx="100" cy="44" r="16" fill="#fff"/>
+        <path d="M58 100 L88 146 L28 146 Z" fill="#fff"/>
+        <path d="M142 100 L172 146 L112 146 Z" fill="#fff"/>
+        <path d="M100 66 L148 146 L52 146 Z" fill="#fff" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
+        <rect x="0" y="156" width="200" height="12" fill="#fff"/>
+      </g>
+    </mask>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="#0b1527"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#efb56e" stroke-width="12"/>
+  <rect width="200" height="200" fill="#efb56e" mask="url(#m)"/>
+</svg>

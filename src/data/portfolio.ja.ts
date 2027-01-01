@@ -4,7 +4,7 @@ import type { PortfolioContent } from './portfolio.types'
 export const portfolioJa: PortfolioContent = {
   name: sharedProfile.name,
   shortName: sharedProfile.shortName,
-  role: 'ソフトウェアエンジニア',
+  role: 'データ & AI エンジニア',
   location: 'ボゴタ、コロンビア',
   tagline: 'Web • Backend • AI Systems',
   navigation: {
@@ -21,12 +21,13 @@ export const portfolioJa: PortfolioContent = {
     language: '言語',
     themeLight: 'ライトモード',
     themeDark: 'ダークモード',
+    menu: 'メニュー',
   },
   hero: {
     eyebrow: 'ポートフォリオ / ソフトウェアエンジニアリング',
-    title: 'バックエンド、フルスタック実装、応用AIに強みを持つソフトウェアエンジニア。',
+    title: 'Blend360 でデータと AI に携わっています。バックエンドとフルスタック開発の経験があります。',
     intro:
-      '私は Universidad de los Andes の学際的な工学系学生で、ソフトウェアエンジニアリング、Artificial Intelligence、Machine Learning、Data Science を組み合わせたプロフィールを持っています。フルスタックプラットフォーム、モバイルアプリ、AI システム、リレーショナルデータベース、クラウド製品を設計からデプロイまで構築してきました。',
+      'Universidad de los Andes を卒業した学際的なエンジニアで、ソフトウェアエンジニアリング、Artificial Intelligence、Machine Learning、Data Science を組み合わせたプロフィールを持っています。フルスタックプラットフォーム、モバイルアプリ、AI システム、リレーショナルデータベース、クラウド製品を設計からデプロイまで構築してきました。',
     note:
       '特にバックエンド開発、分散システム、スケーラブルなソフトウェアプラットフォームに関心がありますが、ユーザー向けの実装を一気通貫で担当することもできます。人工知能の教育、機械学習ワークフローの構築、国際チームでの協働を通じて、実践的で規律があり、実行力の高いエンジニアリング姿勢が育ちました。',
     highlights: [
@@ -53,7 +54,7 @@ export const portfolioJa: PortfolioContent = {
     ],
     panelLabel: '現在のポジショニング',
     panelDescription:
-      'フルスタック開発、クラウドデプロイ、データワークフロー、AI周辺システムに実践経験を持つソフトウェアエンジニアリング学生です。',
+      'フルスタック開発、クラウドデプロイ、データワークフロー、AI周辺システムに実践経験を持つデータ & AI エンジニアです。',
     primaryCtaLabel: '主要プロジェクトを見る',
     primaryCtaHref: '#projects',
     secondaryCtaLabel: '連絡する',
@@ -66,7 +67,8 @@ export const portfolioJa: PortfolioContent = {
     imageFallback: '/public/profile-photo.jpg に写真を追加してください',
   },
   profileFacts: [
-    { label: '卒業予定', value: '2026年7月' },
+    { label: '現職', value: 'データ & AI エンジニア、Blend360' },
+    { label: '卒業', value: '2026年7月' },
     { label: '主な関心', value: 'Backend / Full-stack / Platform' },
     { label: '差別化要素', value: 'AI・データ・実装力' },
     { label: '国際経験', value: '東京、日本（ハイブリッド）' },
@@ -136,14 +138,23 @@ export const portfolioJa: PortfolioContent = {
   ],
   experienceSection: {
     eyebrow: '経験',
-    title: '教育、国際協働、プラットフォームのオーナーシップ',
+    title: 'データと AI、教育、国際協働',
     description: '教育経験、国際プロジェクトのオーナーシップ、AI 応用への実践的な関与があります。',
   },
   experience: [
     {
+      organization: 'Blend360',
+      role: 'データ & AI エンジニア',
+      period: '現在',
+      location: 'ボゴタ、コロンビア',
+      bullets: [
+        'データと AI のサービスを提供する米国企業のボゴタオフィスに勤務しています。',
+      ],
+    },
+    {
       organization: 'Universidad de los Andes',
       role: 'ティーチングアシスタント - Introduction to Artificial Intelligence',
-      period: '2026年 - 現在',
+      period: '2026年',
       location: 'ボゴタ、コロンビア',
       bullets: [
         '機械学習、探索アルゴリズム、論理、Python の問題解決を学生にサポートしました。',
@@ -287,36 +298,83 @@ export const portfolioJa: PortfolioContent = {
       title: 'プログラミング',
       summary: '学業、プロダクト、プロジェクトで使ってきた言語です。',
       items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Dart', 'C++', 'SQL'],
+      details: [
+        { name: 'Python', summary: 'バックエンドのロジック、ML ワークフロー、ETL、素早い試作で主に使う言語です。', since: '2022年から', accent: 'blue', icon: 'Py' },
+        { name: 'Java', summary: 'オブジェクト指向プログラミング、バックエンドの実践、システム系の授業で使用しました。', since: '2022年から', accent: 'purple', icon: 'Ja' },
+        { name: 'JavaScript', summary: 'インタラクティブな Web 開発とフロントエンド実装の中心となる言語です。', since: '2023年から', accent: 'amber', icon: 'JS' },
+        { name: 'TypeScript', summary: '構造化されたフロントエンドと安全なコンポーネント開発のために好んで使います。', since: '2023年から', accent: 'blue', icon: 'TS' },
+        { name: 'Dart', summary: 'Flutter プロジェクトでのモバイルアプリ開発に使用しました。', since: '2024年から', accent: 'green', icon: 'Da' },
+        { name: 'SQL', summary: 'リレーショナルクエリ、スキーマ設計、分析、データ操作に使います。', since: '2022年から', accent: 'amber', icon: 'SQL' },
+      ],
     },
     {
       id: 'frontend-mobile',
       title: 'フロントエンド / モバイル',
       summary: 'Web とモバイルのユーザー向け開発です。',
       items: ['React', 'Angular', 'HTML', 'CSS', 'Flutter'],
+      details: [
+        { name: 'React', summary: 'プロダクト志向のアプリ向けに、コンポーネントベースの Web UI を構築します。', since: '2024年から', accent: 'blue', icon: 'Re' },
+        { name: 'Angular', summary: 'フロントエンド設計、ルーティング、業務系 Web アプリの構成に使います。', since: '2024年から', accent: 'purple', icon: 'Ng' },
+        { name: 'HTML', summary: 'セマンティックなページ構造とアクセシブルなコンテンツの基礎です。', since: '2023年から', accent: 'amber', icon: 'HT' },
+        { name: 'CSS', summary: 'レスポンシブレイアウト、インタラクションの仕上げ、ビジュアルシステムの実装に使います。', since: '2023年から', accent: 'blue', icon: 'CS' },
+        { name: 'Flutter', summary: 'コミュニティやサステナビリティ向け製品のクロスプラットフォーム開発に使います。', since: '2024年から', accent: 'green', icon: 'Fl' },
+      ],
     },
     {
       id: 'backend-data',
       title: 'バックエンド / データ',
       summary: 'サービスロジック、API、パイプライン、永続化層です。',
       items: ['Django', 'FastAPI', 'Spring Boot', 'REST APIs', 'MySQL', 'Firebase', 'BigQuery'],
+      details: [
+        { name: 'Django', summary: 'フルスタックプラットフォームと管理業務向けのバックエンド開発に使います。', since: '2024年から', accent: 'blue', icon: 'Dj' },
+        { name: 'FastAPI', summary: '明確なコントラクトとサービス連携のための、Python によるモダンな API 設計です。', since: '2025年から', accent: 'green', icon: 'Fa' },
+        { name: 'Spring Boot', summary: 'サービス指向アプリケーション設計のための Java バックエンドの基礎です。', since: '2025年から', accent: 'green', icon: 'SB' },
+        { name: 'REST APIs', summary: 'フロントエンドとバックエンドをつなぐエンドポイントの設計と連携です。', since: '2023年から', accent: 'purple', icon: 'API' },
+        { name: 'MySQL', summary: 'リレーショナルデータベースの設計、クエリ、永続データモデルに使います。', since: '2023年から', accent: 'amber', icon: 'MY' },
+        { name: 'BigQuery', summary: '大規模な分析処理と ETL を意識したデータ処理に使います。', since: '2024年から', accent: 'blue', icon: 'BQ' },
+      ],
     },
     {
       id: 'cloud-tooling',
       title: 'クラウド / ツール',
       summary: '実案件で使ったインフラと開発ツールです。',
       items: ['AWS', 'DigitalOcean', 'Google Cloud', 'Docker', 'Git', 'Databricks'],
+      details: [
+        { name: 'AWS', summary: 'データベースサービス、デプロイ支援、クラウド製品の提供に使います。', since: '2024年から', accent: 'amber', icon: 'AWS' },
+        { name: 'DigitalOcean', summary: '学生が開発した製品のデプロイとインフラ管理に使います。', since: '2024年から', accent: 'blue', icon: 'DO' },
+        { name: 'Google Cloud', summary: '分析ワークフローや技術的な実験に使うクラウドツールです。', since: '2024年から', accent: 'green', icon: 'GCP' },
+        { name: 'Docker', summary: 'コンテナ化された開発環境と一貫したデプロイに使います。', since: '2025年から', accent: 'purple', icon: 'DK' },
+        { name: 'Git', summary: 'チーム開発、レビュー、リリースのための共同バージョン管理です。', since: '2022年から', accent: 'blue', icon: 'Git' },
+        { name: 'Databricks', summary: 'データエンジニアリングとプラットフォーム型ワークフローに触れた経験があります。', since: '2025年から', accent: 'amber', icon: 'DBX' },
+      ],
     },
     {
       id: 'ai-ml',
       title: 'AI / ML',
       summary: '機械学習と AI エンジニアリングの基礎です。',
       items: ['Machine Learning', 'Deep Learning', 'LLMs', 'LangChain', 'LangGraph', 'RAG'],
+      details: [
+        { name: 'Machine Learning', summary: '学術・実践プロジェクトでのモデル学習、評価、予測システムへの応用です。', since: '2024年から', accent: 'blue', icon: 'ML' },
+        { name: 'Deep Learning', summary: 'ニューラルネットワークの基礎、埋め込み、NVIDIA の研修で学んだ最新の AI ワークフローです。', since: '2025年から', accent: 'purple', icon: 'DL' },
+        { name: 'LLMs', summary: 'プロンプト設計、構造化出力、ツール利用、大規模言語モデルを使ったアプリ設計です。', since: '2025年から', accent: 'amber', icon: 'LLM' },
+        { name: 'LangChain', summary: 'LLM ベースのシステム向けの、組み合わせ可能なチェーンとツール連携フローです。', since: '2025年から', accent: 'green', icon: 'LC' },
+        { name: 'LangGraph', summary: '状態に基づくエージェントの制御と、グラフによるワークフロー設計です。', since: '2025年から', accent: 'blue', icon: 'LG' },
+        { name: 'RAG', summary: 'モデルの回答を外部の知識源と結びつける検索拡張の手法です。', since: '2025年から', accent: 'purple', icon: 'RAG' },
+      ],
     },
     {
       id: 'viz-analytics',
       title: '可視化 / 分析',
       summary: '処理済みデータを意思決定可能な形に変えるための技術です。',
       items: ['Power BI', 'Tableau', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Streamlit'],
+      details: [
+        { name: 'Power BI', summary: '人口統計や業務の洞察を示すビジネス向けダッシュボードです。', since: '2024年から', accent: 'amber', icon: 'BI' },
+        { name: 'Tableau', summary: 'インタラクティブな可視化分析と、関係者に提示できるダッシュボードです。', since: '2024年から', accent: 'blue', icon: 'TB' },
+        { name: 'Pandas', summary: '分析パイプラインのためのデータ整形、クリーニング、変換に使います。', since: '2023年から', accent: 'green', icon: 'PD' },
+        { name: 'NumPy', summary: 'Python での配列ベースのデータ処理と数値計算に使います。', since: '2023年から', accent: 'purple', icon: 'NP' },
+        { name: 'Matplotlib', summary: '探索的分析とレポートのための基本的なグラフ作成に使います。', since: '2023年から', accent: 'blue', icon: 'MP' },
+        { name: 'Streamlit', summary: 'デモやユーティリティ向けの、手早い社内アプリと軽量なデータ UI に使います。', since: '2024年から', accent: 'green', icon: 'ST' },
+      ],
     },
   ],
   hardSkills: [
@@ -357,10 +415,10 @@ export const portfolioJa: PortfolioContent = {
     {
       institution: 'Universidad de los Andes',
       degree: 'B.Sc. Systems and Computing Engineering',
-      period: 'Jan 2022 - Present',
+      period: 'Jan 2022 - Jul 2026',
       location: 'Bogota, Colombia',
       duration: '4.5 years',
-      gpa: 'GPA: 4.37 / 5.0 (current)',
+      gpa: 'GPA: 4.37 / 5.0',
       summary:
         '現在の私のソフトウェアエンジニアリング志向を最もよく表す学位で、バックエンド、プラットフォーム、プロダクト実装に最も直結しています。',
       details: [
@@ -373,7 +431,7 @@ export const portfolioJa: PortfolioContent = {
     },
     {
       institution: 'Universidad de los Andes',
-      degree: 'B.Sc. Electronical Engineering',
+      degree: 'B.Sc. Electronic Engineering',
       period: 'Jan 2020 - Apr 2026',
       location: 'Bogota, Colombia',
       duration: '6 years',
@@ -510,8 +568,8 @@ export const portfolioJa: PortfolioContent = {
     socialTitle: 'つながる',
     terminalTitle: 'mail_client.ts',
     statusTitle: 'システム状態',
-    availability: 'ソフトウェアエンジニア職に応募可能です',
-    availabilityNote: 'バックエンド、フルスタック、プラットフォーム志向の機会を歓迎します。',
+    availability: 'お気軽にご連絡ください',
+    availabilityNote: 'データ、AI、バックエンド、技術教育に関するお話を歓迎します。',
     primaryEmail: sharedProfile.primaryEmail,
     secondaryEmail: sharedProfile.secondaryEmail,
     phone: sharedProfile.phone,
